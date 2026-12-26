@@ -1,7 +1,7 @@
 """The atom->field table of bridge._atoms_of, checked against docs/atoms.md."""
 
 from dataclasses import dataclass, fields as dc_fields, make_dataclass
-from datetime import date, time
+from datetime import date, datetime, time
 from enum import Enum
 from typing import Annotated, get_type_hints
 
@@ -128,6 +128,7 @@ _TYPE_ATOMS = {
 # "sliders without both bounds" would otherwise reject at compile time, and
 # Choices carries values of the shape's exact type.
 _MATRIX = [
+    ("datetime", datetime, lambda meta: Annotated[tuple([datetime, *meta])], {Extra: (Extra("pkg.k", "e"),)}),
     ("int", int, _int_hint, {
         Min: (Min(0),),
         Max: (Max(10),),

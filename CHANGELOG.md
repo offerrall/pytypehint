@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.0
+
+- Compile standalone values with `type_of(T)`. Validate actual Python values and encode, decode, build or describe their portable representation.
+- Add `datetime` with optional numeric offsets and microsecond precision, including nested dataclasses, immutable records, unions and collections.
+
 ## 1.3.0 - 2026-11-13
 
 - Add `Struct.encode(instance)` and `Signature.encode(kwargs)`: write a valid

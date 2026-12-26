@@ -24,7 +24,7 @@ def search(query: str):
     return service.search(query)
 ```
 
-`datetime`, path objects, mappings, sets and arbitrary classes are outside the
+Path objects, mappings, sets and arbitrary classes are outside the
 vocabulary. Represent timestamp policy and other structure with a dataclass, and
 file names with a `str` annotated with [`FileHint`](atoms.md#file-names), which
 checks the suffix only.

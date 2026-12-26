@@ -68,9 +68,8 @@ def test_closed_vocabulary_restriction_messages():
     class Timestamp:
         value: datetime
 
-    with pytest.raises(TypeError) as info:
-        struct_of(Timestamp)
-    assert str(info.value) == "unsupported type: <class 'datetime.datetime'>"
+    assert struct_of(Timestamp).decode({"value": "2000-01-01T00:00:00"}) == {
+        "value": datetime(2000, 1, 1)}
 
     class Bits(Flag):
         A = 1

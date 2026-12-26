@@ -1,7 +1,7 @@
 from datetime import date, time
 
 from pytypehint.shapes import (
-    Bool, Date, EnumShape, Float, Int, List, NoneShape, Str, Time, Tuple,
+    Bool, Date, DateTime, EnumShape, Float, Int, List, NoneShape, Str, Time, Tuple,
 )
 from pytypehint.structure import Struct, _encode_options
 from pytypehint.utils import MISSING
@@ -9,7 +9,7 @@ from pytypehint.utils import MISSING
 _VERSION = 1
 
 _TYPE_NAMES = {
-    Int: "int", Float: "float", Str: "str", Bool: "bool", Date: "date",
+    Int: "int", Float: "float", Str: "str", Bool: "bool", Date: "date", DateTime: "datetime",
     Time: "time", NoneShape: "none", List: "list", EnumShape: "enum",
     Struct: "struct", Tuple: "tuple",
 }

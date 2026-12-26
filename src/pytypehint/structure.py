@@ -1,12 +1,12 @@
 import re
 from dataclasses import dataclass, field
-from datetime import date, time
+from datetime import date, datetime, time
 from typing import ClassVar
 
 from pytypehint.atoms import Label, Description, OptionalToggle
 from pytypehint.errors import SchemaTypeError, SchemaValueError, _prefixed, _renote
 from pytypehint.shapes import (
-    Date, EnumShape, Float, List, NoneShape, Shape, Time, Tuple,
+    Date, DateTime, EnumShape, Float, List, NoneShape, Shape, Time, Tuple,
     duplicate_discriminators, duplicate_options,
 )
 from pytypehint.utils import MISSING, check_opt
@@ -286,6 +286,8 @@ def _data_shape(shapes, value):
 # Restrict the more permissive fromisoformat parsers to canonical ASCII text.
 _DATE_TEXT = re.compile(r"\d{4}-\d{2}-\d{2}", re.ASCII)
 # Restore fractions and offsets so Time validation reports the actual violation.
+_DATETIME_TEXT = re.compile(
+    r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?(?:Z|[+-]\d{2}:[0-5]\d)?", re.ASCII)
 _TIME_TEXT = re.compile(
     r"\d{2}:\d{2}(:\d{2}(\.\d{1,6})?)?(Z|[+-]\d{2}:\d{2})?", re.ASCII)
 
@@ -294,7 +296,7 @@ def _wire_kinds(shape) -> tuple[type, ...]:
     kind = type(shape)
     if kind is Float:
         return (float, int)
-    if kind in (Date, Time, EnumShape):
+    if kind in (Date, DateTime, Time, EnumShape):
         return (str,)
     if kind is Struct:
         return (dict,)
@@ -342,6 +344,14 @@ def _decode_shape(shape, value):
         except OverflowError:
             return value
         return restored if restored == value else value
+
+    if kind is DateTime:
+        if _DATETIME_TEXT.fullmatch(value) is None:
+            return value
+        try:
+            return datetime.fromisoformat(value)
+        except ValueError:
+            return value
 
     if kind is Date:
         if _DATE_TEXT.fullmatch(value) is None:
@@ -461,7 +471,7 @@ def _encode_options(shapes, value, path):
 def _encode_shape(shape, value, path):
     kind = type(shape)
     # Keep an invalid fraction or offset in the text for validation to report.
-    if kind in (Date, Time):
+    if kind in (Date, DateTime, Time):
         return value.isoformat()
     if kind is EnumShape:
         return value.name

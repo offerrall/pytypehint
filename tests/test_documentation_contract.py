@@ -452,7 +452,6 @@ def test_schema_errors_preserve_path_leaf_and_builtin_error_subclass():
     (complex, r"unsupported type: <class 'complex'>"),
     (list, r"list requires an item type: list\[X\]"),
     (None, r"None must be accompanied by another option"),
-    (datetime, r"unsupported type: <class 'datetime.datetime'>"),
 ])
 def test_documented_unsupported_field_hints_fail_with_useful_messages(hint, message):
     model = make_dataclass("Unsupported", [("x", hint)])

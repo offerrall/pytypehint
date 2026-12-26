@@ -474,7 +474,7 @@ _FROZEN_SURFACE = [
     "Rows", "Extra", "OptionalToggle",
     "SchemaTypeError", "SchemaValueError",
     "Struct", "Field", "Signature",
-    "Shape", "Int", "Float", "Str", "Bool", "Date", "Time", "List", "Tuple",
+    "Shape", "Int", "Float", "Str", "Bool", "Date", "DateTime", "Value", "type_of", "Time", "List", "Tuple",
     "NoneShape", "EnumShape",
     "MISSING",
 ]
@@ -505,7 +505,7 @@ def test_no_module_level_name_escapes_all_by_accident():
 
 
 def test_the_version_is_the_one_this_release_claims():
-    assert pytypehint.__version__ == "1.3.0"
+    assert pytypehint.__version__ == "1.4.0"
     assert "__version__" not in pytypehint.__all__
 
 

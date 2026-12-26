@@ -12,7 +12,7 @@ from typing import (
 from pytypehint import atoms
 from pytypehint.atoms import Choices, Description, Extra, Label, OptionalToggle
 from pytypehint.shapes import (
-    Bool, Date, EnumShape, Float, Int, List, NoneShape, Shape, Str, Time, Tuple,
+    Bool, Date, DateTime, EnumShape, Float, Int, List, NoneShape, Shape, Str, Time, Tuple,
     duplicate_options,
 )
 from pytypehint.signature import Signature
@@ -44,7 +44,7 @@ def _atoms_of(shape_cls):
 
 
 _VOCABULARY = {cls.pytype: (cls, _atoms_of(cls))
-               for cls in (Int, Float, Bool, Str, Date, Time,
+               for cls in (Int, Float, Bool, Str, Date, DateTime, Time,
                            NoneShape, List, Tuple)}
 
 

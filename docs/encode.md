@@ -31,6 +31,7 @@ never modified, and the tree shares no container with it.
 
 | Shape | Written as |
 |---|---|
+| `DateTime` | ISO timestamp with optional offset |
 | `Date` | `"YYYY-MM-DD"` |
 | `Time` | `"HH:MM:SS"` |
 | `EnumShape` | Member name |

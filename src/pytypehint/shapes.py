@@ -1,7 +1,7 @@
 import math
 import re
 from dataclasses import dataclass, field
-from datetime import date, time, timedelta
+from datetime import date, datetime, time, timedelta
 from enum import Enum, Flag
 from typing import ClassVar, cast
 
@@ -415,6 +415,27 @@ class EnumShape(Shape):
     def _check(self, value) -> None:
         if type(value) is not self.cls:
             raise SchemaTypeError(f"expected {self.cls.__name__}, got {type(value).__name__}")
+
+
+@dataclass(frozen=True, kw_only=True)
+class DateTime(Shape):
+    """An ISO timestamp. Preserve wall time, microseconds and the numeric offset."""
+    pytype: ClassVar[type] = datetime
+    _extras: tuple[tuple[str, str], ...] = ()
+
+    @property
+    def extras(self) -> dict[str, str]:
+        return dict(self._extras)
+
+    def __post_init__(self):
+        object.__setattr__(self, "_extras", _normalize_extras(type_name(self), self._extras))
+
+    def _check(self, value) -> None:
+        if type(value) is not datetime:
+            raise SchemaTypeError(f"expected datetime, got {type(value).__name__}")
+        offset = value.utcoffset()
+        if value.tzinfo is not None and (offset is None or offset % timedelta(minutes=1)):
+            raise SchemaValueError("datetime offset must be a whole number of minutes")
 
 
 @dataclass(frozen=True, kw_only=True)

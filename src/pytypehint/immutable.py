@@ -1,6 +1,6 @@
 import types
 from dataclasses import FrozenInstanceError, InitVar, dataclass, field, fields
-from datetime import date, time
+from datetime import date, datetime, time
 from functools import wraps
 from typing import Literal, TypeVar, Union, dataclass_transform, get_args, get_origin, get_type_hints
 from weakref import WeakValueDictionary
@@ -13,7 +13,7 @@ from pytypehint.utils import MISSING
 
 T = TypeVar("T")
 _models: dict[type, "_Instance"] = {}
-_scalars = (int, float, bool, str, date, time, type(None))
+_scalars = (int, float, bool, str, date, datetime, time, type(None))
 
 
 class _Instance(Shape):

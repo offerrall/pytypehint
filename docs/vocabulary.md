@@ -7,6 +7,7 @@ before validation when needed.
 | Hint | Compiled shape |
 |---|---|
 | `int`, `float`, `str`, `bool` | `Int`, `Float`, `Str`, `Bool` |
+| `datetime.datetime` | `DateTime` |
 | `datetime.date`, `datetime.time` | `Date`, `Time` |
 | Enum subclass | `EnumShape` |
 | `None` in a union | `NoneShape` |
@@ -34,10 +35,24 @@ Union options retain declaration order. Put type constraints on the option:
 outer field. See [atoms](atoms.md), [tuples](tuples.md) and
 [limits](limits.md).
 
+## Standalone values
+
+`type_of(T)` compiles a standalone value, including a return type. It supports
+the same hints as a field and also accepts `None` on its own. Use
+`schema.validate(value)` to check a live Python value, `schema.encode(value)`
+to write it, and `schema.build(schema.decode(data))` to read portable data.
+The document from `to_dict()` has kind `value`, a root `shape` and shared `defs`.
+
+A datetime carries wall time, up to six fractional digits and an optional UTC
+offset in whole minutes. ISO text requires T and seconds. Z means UTC.
+A named timezone becomes its numeric offset. Zone identity and fold are not stored.
+No local timezone conversion occurs. Bounds and choices for datetime are unsupported.
+
 ## Public API
 
 Everything public is exported from `pytypehint`:
 
+- `type_of`, `Value`, `DateTime`,
 - `struct_of`, `signature_of`, `immutable`;
 - `Struct`, `Field`, `Signature`;
 - `SchemaTypeError`, `SchemaValueError`;

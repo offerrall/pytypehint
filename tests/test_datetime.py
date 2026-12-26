@@ -227,9 +227,9 @@ def test_bridge_date_time_union_routes():
     assert s.resolve({"x": date(2020, 1, 1)}) == {"x": date(2020, 1, 1)}
 
 
-def test_bridge_datetime_field_unsupported():
-    with pytest.raises(TypeError, match="unsupported type"):
-        struct_of(_one_field(datetime, datetime(2020, 1, 1)))
+def test_bridge_datetime_field():
+    schema = struct_of(_one_field(datetime, datetime(2020, 1, 1)))
+    assert schema.encode(schema.build({})) == {"x": "2020-01-01T00:00:00"}
 
 
 _REF_DATE = date(2020, 1, 1)

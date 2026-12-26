@@ -343,13 +343,14 @@ def test_signature_union_routes_and_defaults():
 # Unsupported members inside a union fail at compile time
 # --------------------------------------------------------------------------
 
-def test_datetime_arm_is_unsupported():
+def test_datetime_and_date_keep_distinct_discriminators():
     @dataclass
     class M:
         v: date | datetime = date(2020, 1, 1)
 
-    with pytest.raises(TypeError, match="unsupported type"):
-        struct_of(M)
+    schema = struct_of(M)
+    for value in (date(2020, 1, 1), datetime(2020, 1, 1)):
+        assert schema.build(schema.decode(schema.encode(M(value)))) == M(value)
 
 
 def test_dict_arm_is_unsupported():

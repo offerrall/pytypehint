@@ -116,3 +116,10 @@ fields and sequence slots. Exported defaults include the needed discriminators:
 The document contains declared constraints and notation, not rendering decisions,
 Python objects, recipes, library versions or runtime provenance. File size
 constraints are declared here and enforced by the consumer holding the file.
+
+## Standalone values and timestamps
+
+A standalone document uses `kind: "value"` and the same `shape` and `defs` as
+a field. A `datetime` node uses ISO text with seconds, optional microseconds
+and an optional numeric offset. Like a date, it uses a discriminator when
+another option in the same slot can travel as a string.
