@@ -105,3 +105,10 @@ assert size_shape.max.value == 256
 | [`decode(data)`](decode.md) | Portable values restored to Python types |
 | [`encode(value)`](encode.md) | A valid value written as portable data |
 | [`to_dict()`](contract.md) | Portable schema description |
+
+## Standalone values
+
+`type_of(T)` compiles the contract of one value. For example, use
+`schema = type_of(tuple[Item, ...])` and call `schema.validate(items)` before
+`schema.encode(items)`. See [the vocabulary](vocabulary.md) for timestamp
+precision, optional offsets and the standalone value API.

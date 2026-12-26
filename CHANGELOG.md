@@ -1,6 +1,10 @@
 # Changelog
 
-## 1.4.0
+## 1.4.1 - 2026-12-26
+
+- Include standalone value validation and encoding in the documentation overview.
+
+## 1.4.0 - 2026-12-26
 
 - Compile standalone values with `type_of(T)`. Validate actual Python values and encode, decode, build or describe their portable representation.
 - Add `datetime` with optional numeric offsets and microsecond precision, including nested dataclasses, immutable records, unions and collections.
